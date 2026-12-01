@@ -1,0 +1,67 @@
+
+# =====================================
+# DEPENDENCIES
+# =====================================
+node_modules/
+**/node_modules/
+bower_components/
+
+# =====================================
+# ENVIRONMENT VARIABLES
+# =====================================
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example environment files
+!.env.example
+!**/.env.example
+
+# =====================================
+# LOG FILES
+# =====================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =====================================
+# BUILD OUTPUT
+# =====================================
+dist/
+build/
+coverage/
+.next/
+out/
+
+# =====================================
+# CACHE FILES
+# =====================================
+.cache/
+.parcel-cache/
+.vite/
+*.tsbuildinfo
+
+# =====================================
+# EDITOR FILES
+# =====================================
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+
+# =====================================
+# OPERATING SYSTEM FILES
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# TEMPORARY FILES
+# =====================================
+*.tmp
+*.temp
+*.bak
