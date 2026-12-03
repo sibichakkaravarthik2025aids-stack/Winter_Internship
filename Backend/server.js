@@ -1,47 +1,58 @@
+
 import dotenv from "dotenv";
 import express from "express";
 import mongoose from "mongoose";
+import cors from "cors";
+
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config();
 
 const app = express();
-const port = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5000;
+const cookiesParser=require('cookies')
+
+// Middleware
+app.use(cookiesParser());
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
 
 app.use(express.json());
 
-async function startServer() {
-  const mongoUri = process.env.MONGO_URI || process.env.MONGO_URL;
+// Routes
+app.use("/auth", authRoutes);
 
-  if (!mongoUri) {
-    throw new Error("Set MONGO_URI or MONGO_URL in Backend/.env before starting the server.");
-  }
-
-  await mongoose.connect(mongoUri);
-  console.log("MongoDB connected successfully.");
-
-  app.listen(port, () => {
-    console.log(`Backend server listening on port ${port}.`);
-  });
-}
-
-startServer().catch((error) => {
-  console.error("Failed to start backend:", error.message);
-  process.exit(1);
+// Default route
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "INTERNSHIP Backend API is running!"
+    });
 });
-import { MongoClient } from "mongodb";
+app.use('/ai', require('./routes/aiRoutes'))
 
-const uri = "mongodb://localhost:27017";
-const client = new MongoClient(uri);
 
-async function connectDB() {
+// MongoDB Connection and Server Start
+async function startServer() {
     try {
-        await client.connect();
+        const mongoUri = process.env.MONGO_URI || process.env.MONGO_URL;
 
-        console.log("MongoDB Connected Successfully!");
+        if (!mongoUri) {
+            throw new Error("MongoDB URI is missing in .env file");
+        }
+
+        await mongoose.connect(mongoUri);
+
+        console.log("MongoDB connected successfully!");
+
+        app.listen(PORT, () => {
+            console.log(`Server running at http://localhost:${PORT}`);
+        });
 
     } catch (error) {
-        console.log("MongoDB Connection Failed:", error);
+        console.error("Backend startup error:", error.message);
+        process.exit(1);
     }
 }
 
-connectDB();
+startServer();

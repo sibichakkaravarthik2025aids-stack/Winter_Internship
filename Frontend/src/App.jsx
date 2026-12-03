@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 import Icon from './components/Icon.jsx';
 import Navbar from './components/Navbar.jsx';
@@ -8,9 +8,11 @@ import SystemBanner from './components/SystemBanner.jsx';
 import TaskCard from './components/TaskCard.jsx';
 import TaskForm from './components/TaskForm.jsx';
 import About from './pages/About.jsx';
+import Contact from './pages/Contact.jsx';
 import Home from './pages/Home.jsx';
 import Product from './pages/Product.jsx';
 import Service from './pages/Service.jsx';
+import Task from './pages/Task.jsx';
 
 const today = new Date();
 const addDays = (days) => {
@@ -262,21 +264,23 @@ function App() {
   return (
     <>
       <header className="demo-header">
-        <Link className="demo-brand" to="/">App</Link>
         <nav aria-label="Main navigation">
-          <Link to="/">Register</Link>
-          <Link to="/service">Users</Link>
-          <Link to="/products">Products</Link>
+          <Link to="/home">Home</Link>
+          <Link to="/task">Task</Link>
           <Link to="/about">About</Link>
-          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/service">Service</Link>
+          <Link to="/contact">Contact</Link>
         </nav>
       </header>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Navigate to="/task" replace />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/service" element={<Service />} />
         <Route path="/products" element={<Product />} />
         <Route path="/about" element={<About />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/task" element={<Task />} />
       </Routes>
     </>
   );

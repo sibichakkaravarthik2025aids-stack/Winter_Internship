@@ -4,11 +4,14 @@
 
 .demo-header {
   display: flex;
-  min-height: 54px;
+  width: calc(100% - 40px);
+  min-height: 58px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 20px;
-  padding: 0 24px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+  border-radius: 14px;
   background: #1677e8;
   color: #fff;
 }
@@ -21,13 +24,16 @@
 }
 
 .demo-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
 }
 
 .demo-header nav a {
   color: inherit;
+  padding: 18px 8px;
+  text-align: center;
   text-decoration: none;
 }
 
@@ -38,6 +44,85 @@
 .demo-page {
   width: min(100% - 32px, 760px);
   margin: 24px auto;
+}
+
+.task-management-page {
+  min-height: calc(100vh - 82px);
+  padding: 22px max(5%, calc((100% - 1180px) / 2));
+  background: #f3f4fd;
+  color: #17172a;
+}
+
+.task-management-page h1 {
+  margin: 0 0 25px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 27px;
+}
+
+.task-management-panel h2,
+.task-management-list h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.task-management-form {
+  display: grid;
+  gap: 14px;
+}
+
+.task-management-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.task-management-form input,
+.task-management-form textarea,
+.task-management-form select {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #d5d8e5;
+  border-radius: 5px;
+  background: #fff;
+  color: #25283a;
+}
+
+.task-management-form textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.task-management-form > button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: #3f485b;
+  color: #fff;
+}
+
+.task-management-list {
+  margin-top: 20px;
+}
+
+.task-management-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 10px;
+  border-bottom: 1px solid #dfe1ea;
+}
+
+.task-management-card h3,
+.task-management-card p {
+  margin: 0 0 6px;
+}
+
+.task-management-card > div:last-child {
+  display: flex;
+  gap: 8px;
 }
 
 .demo-section,
