@@ -7,5 +7,6 @@ const Service = () => {
     </main>
   );
 };
-
+    
 export default Service
+    
