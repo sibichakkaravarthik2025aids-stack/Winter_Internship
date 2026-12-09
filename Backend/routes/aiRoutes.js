@@ -1,6 +1,9 @@
-const express=require('express')
-const router=express.Router()
-const {askAi}=require('../controllers/aiController')
 
-router.post('/ask', askAi)
-module.exports=router
+import express from "express";
+import { askAi } from "../controllers/aiController.js";
+
+const router = express.Router();
+
+router.post("/ask", askAi);
+
+export default router;

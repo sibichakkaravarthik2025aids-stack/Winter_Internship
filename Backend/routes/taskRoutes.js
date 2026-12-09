@@ -1,6 +1,9 @@
-const express=require('express')
-const router=express.Router()
-const {createTask}=require('../controllers/taskControllers')
 
-router.post('/create',createTask)
-module.exports=router
+import express from "express";
+import { createTask } from "../controllers/taskControllers.js";
+
+const router = express.Router();
+
+router.post("/create", createTask);
+
+export default router;

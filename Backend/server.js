@@ -1,58 +1,71 @@
 
 import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/authRoutes.js";
-
-dotenv.config();
+import aiRoutes from "./routes/aiRoutes.js";
 
 const app = express();
-const PORT = process.env.PORT || 5000;
-const cookiesParser=require('cookies')
-
-// Middleware
-app.use(cookiesParser());
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
 
 app.use(express.json());
+app.use(cookieParser());
 
-// Routes
-app.use("/auth", authRoutes);
+const allowedOrigins = [
+    "https://winter-internship-cyan.vercel.app",
+    process.env.FRONTEND_URL
+].filter(Boolean);
 
-// Default route
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true
+}));
+
+// Health check
 app.get("/", (req, res) => {
     res.status(200).json({
         message: "INTERNSHIP Backend API is running!"
     });
 });
-app.use('/ai', require('./routes/aiRoutes'))
 
-
-// MongoDB Connection and Server Start
-async function startServer() {
+// Connect to MongoDB before protected API routes
+app.use(async (req, res, next) => {
     try {
         const mongoUri = process.env.MONGO_URI || process.env.MONGO_URL;
 
         if (!mongoUri) {
-            throw new Error("MongoDB URI is missing in .env file");
+            throw new Error("MONGO_URI is missing in environment variables");
         }
 
-        await mongoose.connect(mongoUri);
+        if (mongoose.connection.readyState !== 1) {
+            await mongoose.connect(mongoUri);
+        }
 
-        console.log("MongoDB connected successfully!");
-
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
-        });
-
+        next();
     } catch (error) {
-        console.error("Backend startup error:", error.message);
-        process.exit(1);
+        console.error("MongoDB connection error:", error.message);
+
+        res.status(503).json({
+            msg: "Database connection failed",
+            error: error.message
+        });
     }
+});
+
+app.use("/auth", authRoutes);
+app.use("/ai", aiRoutes);
+
+// Local development only
+if (process.env.NODE_ENV !== "production") {
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
 }
 
-startServer();
+export default app;

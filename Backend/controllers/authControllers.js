@@ -1,5 +1,5 @@
 
-import User from "../models/userModel.js";
+import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
@@ -8,14 +8,12 @@ const register = async (req, res) => {
     try {
         const { name, email, password, role } = req.body;
 
-        // Check required fields
         if (!name || !email || !password) {
             return res.status(400).json({
                 msg: "Please provide name, email and password"
             });
         }
 
-        // Check existing user
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
@@ -24,10 +22,8 @@ const register = async (req, res) => {
             });
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        // Create user
         const user = await User.create({
             name,
             email,
@@ -35,16 +31,13 @@ const register = async (req, res) => {
             role: role || "user"
         });
 
-        // Generate JWT token
         const token = jwt.sign(
             {
                 id: user._id.toString(),
                 role: user.role
             },
             process.env.JWT_SECRET,
-            {
-                expiresIn: "1d"
-            }
+            { expiresIn: "1d" }
         );
 
         res.cookie("token", token, {
@@ -73,7 +66,6 @@ const register = async (req, res) => {
     }
 };
 
-
 // LOGIN USER
 const login = async (req, res) => {
     try {
@@ -85,20 +77,15 @@ const login = async (req, res) => {
             });
         }
 
-        // Find user
         const user = await User.findOne({ email });
 
         if (!user) {
             return res.status(400).json({
-                msg: "User not found"
+                msg: "Invalid credentials"
             });
         }
 
-        // Compare password
-        const isMatch = await bcrypt.compare(
-            password,
-            user.password
-        );
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
             return res.status(400).json({
@@ -106,16 +93,13 @@ const login = async (req, res) => {
             });
         }
 
-        // Generate JWT
         const token = jwt.sign(
             {
                 id: user._id.toString(),
                 role: user.role
             },
             process.env.JWT_SECRET,
-            {
-                expiresIn: "1d"
-            }
+            { expiresIn: "1d" }
         );
 
         res.cookie("token", token, {

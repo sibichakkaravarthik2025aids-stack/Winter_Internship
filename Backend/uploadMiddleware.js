@@ -1,5 +1,7 @@
-const multer=require('multer')
-const storage =multer.memoryStorage() 
 
-const upload=multer({storage:storage})
-modules.exports=upload
+import multer from "multer";
+
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
+
+export default upload;
