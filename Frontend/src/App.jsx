@@ -12,7 +12,6 @@ import Contact from './pages/Contact.jsx';
 import Home from './pages/Home.jsx';
 import Product from './pages/Product.jsx';
 import Service from './pages/Service.jsx';
-import Task from './pages/Task.jsx';
 
 const today = new Date();
 const addDays = (days) => {
@@ -266,21 +265,21 @@ function App() {
       <header className="demo-header">
         <nav aria-label="Main navigation">
           <Link to="/home">Home</Link>
-          <Link to="/task">Task</Link>
+          <Link to="/products">Products</Link>
           <Link to="/about">About</Link>
           <Link to="/service">Service</Link>
           <Link to="/contact">Contact</Link>
         </nav>
       </header>
       <Routes>
-        <Route path="/" element={<Navigate to="/task" replace />} />
+        <Route path="/" element={<Navigate to="/home" replace />} />
+        <Route path="/task" element={<Navigate to="/home" replace />} />
         <Route path="/home" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/service" element={<Service />} />
         <Route path="/products" element={<Product />} />
         <Route path="/about" element={<About />} />
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/task" element={<Task />} />
       </Routes>
     </>
   );
